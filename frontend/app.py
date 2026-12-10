@@ -15,7 +15,6 @@ def index():
             data = data
     except Exception as e:
         data = {"status_bazy": "Błąd połączenia z backendem", "zbiorki": [], "error": str(e)}
-
     return render_template("index.html", data=data)
 
 
