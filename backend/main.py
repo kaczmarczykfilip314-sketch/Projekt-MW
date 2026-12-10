@@ -9,7 +9,6 @@ app = FastAPI(title="Platforma Zbiórek API")
 
 DB_URL = os.getenv("DATABASE_URL", "postgresql://user:password@db:5432/zbiorka_db")
 
-
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request, exc):
     return JSONResponse(
@@ -17,16 +16,13 @@ async def validation_exception_handler(request, exc):
         content={"detail": "Błędne dane wejściowe", "errors": exc.errors()},
     )
 
-
 class ZbiorkaIn(BaseModel):
     cel: str = Field(..., min_length=3, max_length=255)
     zebrano: float = Field(default=0, ge=0)
 
-
 class WplataIn(BaseModel):
     darczynca: str = Field(..., min_length=2, max_length=100)
     kwota: float = Field(..., gt=0)
-
 
 @app.get("/health")
 def health():
@@ -42,7 +38,6 @@ def health():
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=f"Błąd połączenia z bazą: {str(e)}",
         )
-
 
 @app.get("/api/zbiorki")
 def get_zbiorki():
@@ -64,7 +59,6 @@ def get_zbiorki():
         "zbiorki": zbiorki,
     }
 
-
 @app.get("/api/zbiorki/{zbiorka_id}")
 def get_zbiorka(zbiorka_id: int):
     conn = psycopg2.connect(DB_URL)
@@ -76,7 +70,6 @@ def get_zbiorka(zbiorka_id: int):
     if not row:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Zbiórka nie została znaleziona")
     return {"id": row[0], "cel": row[1], "zebrano": float(row[2])}
-
 
 @app.post("/api/zbiorki", status_code=status.HTTP_201_CREATED)
 def create_zbiorka(payload: ZbiorkaIn):
@@ -91,7 +84,6 @@ def create_zbiorka(payload: ZbiorkaIn):
     cur.close()
     conn.close()
     return {"id": row[0], "cel": row[1], "zebrano": float(row[2])}
-
 
 @app.put("/api/zbiorki/{zbiorka_id}")
 def update_zbiorka(zbiorka_id: int, payload: ZbiorkaIn):
@@ -109,7 +101,6 @@ def update_zbiorka(zbiorka_id: int, payload: ZbiorkaIn):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Zbiórka nie została znaleziona")
     return {"id": row[0], "cel": row[1], "zebrano": float(row[2])}
 
-
 @app.delete("/api/zbiorki/{zbiorka_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_zbiorka(zbiorka_id: int):
     conn = psycopg2.connect(DB_URL)
@@ -121,7 +112,6 @@ def delete_zbiorka(zbiorka_id: int):
     conn.close()
     if not row:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Zbiórka nie została znaleziona")
-
 
 @app.get("/api/zbiorki/{zbiorka_id}/wplaty")
 def get_wplaty(zbiorka_id: int):
@@ -150,7 +140,6 @@ def get_wplaty(zbiorka_id: int):
         for r in rows
     ]
     return {"zbiorka_id": zbiorka_id, "wplaty": wplaty}
-
 
 @app.post("/api/zbiorki/{zbiorka_id}/wplaty", status_code=status.HTTP_201_CREATED)
 def create_wplata(zbiorka_id: int, payload: WplataIn):
