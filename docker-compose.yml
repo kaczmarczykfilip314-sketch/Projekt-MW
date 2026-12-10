@@ -7,15 +7,13 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-zbiorka_db}
     volumes:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
-      - ./zbiorki.txt:/zbiorki.txt
+      - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-user} -d ${POSTGRES_DB:-zbiorka_db}"]
       interval: 5s
       timeout: 5s
       retries: 5
-    ports:
-      - "5432:5432"
-
+   
   backend:
     build: ./backend
     environment:
