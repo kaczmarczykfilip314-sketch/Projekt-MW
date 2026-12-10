@@ -1,4 +1,4 @@
-# Projekt-MW
+# KM3
 Projekt z metod wirtualizacji
 
 Na pierwszy kamień milowy przygotowaliśmy pełen szkielet projektu oraz komunikacje między frontendem, backendem i db.
