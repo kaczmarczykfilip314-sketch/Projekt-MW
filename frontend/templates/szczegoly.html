@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    {% if zbiorka %}
+        <div class="card">
+            <h2>{{ zbiorka.cel }}</h2>
+            <p><strong>Łącznie zebrano:</strong> {{ "%.2f"|format(zbiorka.zebrano) }} PLN</p>
+        </div>
+
+        <div class="card">
+            <h3>Wpłać na zbiórkę</h3>
+            <form method="POST" action="{{ url_for('dodaj_wplate', zbiorka_id=zbiorka.id) }}">
+                <input type="text" name="darczynca" placeholder="Imię / pseudonim" required minlength="2">
+                <input type="number" step="0.01" min="0.01" name="kwota" placeholder="Kwota (PLN)" required>
+                <button class="btn" type="submit">Wpłać</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Historia wpłat</h3>
+            {% if wplaty %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Darczyńca</th>
+                            <th>Kwota</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for w in wplaty %}
+                            <tr>
+                                <td>{{ w.darczynca }}</td>
+                                <td>{{ "%.2f"|format(w.kwota) }} PLN</td>
+                                <td>{{ w.data_wplaty }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Brak zarejestrowanych wpłat dla tej zbiórki.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Edycja lub usunięcie zbiórki</h3>
+            <form method="POST" action="{{ url_for('edytuj_zbiorke', zbiorka_id=zbiorka.id) }}" style="margin-bottom: 12px;">
+                <input type="text" name="cel" value="{{ zbiorka.cel }}" required minlength="3">
+                <input type="number" step="0.01" min="0" name="zebrano" value="{{ zbiorka.zebrano }}" required>
+                <button class="btn" type="submit">Zapisz zmiany</button>
+            </form>
+            <form method="POST" action="{{ url_for('usun_zbiorke', zbiorka_id=zbiorka.id) }}">
+                <button class="btn btn-danger" type="submit">Usuń zbiórkę</button>
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}
