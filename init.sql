@@ -14,10 +14,12 @@ CREATE TABLE IF NOT EXISTS wplaty (
 
 INSERT INTO zbiorki (cel, zebrano) VALUES
     ('Schronisko dla zwierząt', 1500.00),
-    ('Odbudowa świetlicy', 5400.00);
+    ('Odbudowa świetlicy', 5400.00),
+    ('Dzieci z Afryki', 6721.37);
 
 INSERT INTO wplaty (zbiorka_id, darczynca, kwota) VALUES
     (1, 'Jan Kowalski', 1000.00),
     (1, 'Anna Nowak', 500.00),
     (2, 'Piotr Wiśniewski', 3400.00),
-    (2, 'Marek Zieliński', 2000.00);
+    (2, 'Marek Zieliński', 2000.00),
+    (3, 'Adam Dębniak', 6721.37);
